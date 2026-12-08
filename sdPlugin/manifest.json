@@ -1,0 +1,20 @@
+{
+  "Name": "Claude Desktop Usage",
+  "Version": "1.0.0.0",
+  "Author": "bullworks-at",
+  "URL": "https://github.com/bullworks-at/BullDeck-claude-desktop-usage",
+  "Description": "Zeigt die Nutzung von Claude (aktuelle Sitzung bzw. Woche) in Prozent und die Zeit bis zur nächsten Rücksetzung – wie in Claude Desktop unter Einstellungen → Nutzung.",
+  "Icon": "imgs/plugin",
+  "Category": "Claude Desktop Usage",
+  "CategoryIcon": "imgs/plugin",
+  "CodePath": "ClaudeDesktopUsage.exe",
+  "PropertyInspectorPath": "pi.html",
+  "SDKVersion": 2,
+  "Software": { "MinimumVersion": "6.4" },
+  "OS": [ { "Platform": "windows", "MinimumVersion": "10" } ],
+  "Actions": [
+    { "UUID": "com.github.bullworks-at.claudedesktopusage.usage", "Name": "Claude-Nutzung", "Icon": "imgs/usage",
+      "Tooltip": "Nutzung von Claude in Prozent und Zeit bis zur Rücksetzung", "Controllers": [ "Keypad" ],
+      "States": [ { "Image": "imgs/key-usage", "ShowTitle": false } ] }
+  ]
+}

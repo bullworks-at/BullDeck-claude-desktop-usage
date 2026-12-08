@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; padding: 14px 16px; background: #2D2D2D; color: #E6E6E6; font: 13px/1.45 "Segoe UI Variable Text", "Segoe UI", sans-serif; }
+  .f { margin-bottom: 12px; }
+  label.l { display: block; margin-bottom: 4px; color: #C8C8C8; }
+  select { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid #4A4A4A; border-radius: 5px; background: #3D3D3D; color: #F0F0F0; font: inherit; }
+  .help { color: #9A9A9A; font-size: 12px; margin-top: 4px; }
+  .status { padding: 8px 10px; border: 1px solid #4A4A4A; border-radius: 5px; background: #262626; }
+  .status.ok { border-color: #2F6B45; }
+  .status.bad { border-color: #8A5A1F; color: #F2C14E; }
+</style>
+</head>
+<body>
+
+<div class="f">
+  <label class="l" for="window">Anzeigen</label>
+  <select id="window">
+    <option value="five_hour">Aktuelle Sitzung (5 Stunden)</option>
+    <option value="seven_day">Woche – alle Modelle</option>
+    <option value="seven_day_sonnet">Woche – nur Sonnet</option>
+    <option value="seven_day_opus">Woche – nur Opus</option>
+  </select>
+  <div class="help">Dieselben Werte wie in Claude Desktop unter Einstellungen → Nutzung. Unten auf der Taste steht die Zeit bis zur nächsten Rücksetzung.</div>
+</div>
+
+<div class="f">
+  <label class="l" for="press">Beim Drücken</label>
+  <select id="press">
+    <option value="toggle">Zwischen Sitzung und Woche umschalten</option>
+    <option value="refresh">Nur neu abfragen</option>
+    <option value="open">Nutzungsseite von Claude öffnen</option>
+  </select>
+  <div class="help">Jeder Druck fragt außerdem sofort neu ab (höchstens alle 20 Sekunden). Sonst wird jede Minute abgefragt.</div>
+</div>
+
+<div class="f">
+  <label class="l">Verbindung</label>
+  <div class="status" id="status">Wird abgefragt …</div>
+  <div class="help">Die Werte kommen über die Anmeldung von Claude Code auf diesem PC. Sie wird nur gelesen und nicht verändert; Claude Code muss nicht laufen. Läuft die Anmeldung ab, Claude Code kurz öffnen.</div>
+</div>
+
+<script>
+let ws, ctx, action, settings = {};
+const $ = id => document.getElementById(id);
+const save = () => ws.send(JSON.stringify({ event: "setSettings", context: ctx, payload: settings }));
+const toPlugin = p => ws?.readyState === 1 && ws.send(JSON.stringify({ event: "sendToPlugin", context: ctx, action, payload: p }));
+
+function fill() {
+  $("window").value = settings.window || "five_hour";
+  $("press").value = settings.press || "toggle";
+}
+
+$("window").onchange = e => { settings.window = e.target.value; save(); };
+$("press").onchange = e => { settings.press = e.target.value; save(); };
+
+// Wird von Stream Deck / OpenDeck / BullDeck aufgerufen
+function connectElgatoStreamDeckSocket(port, uuid, registerEvent, info, actionInfo) {
+  ctx = uuid;
+  const ai = JSON.parse(actionInfo);
+  action = ai.action;
+  settings = ai.payload.settings || {};
+  fill();
+  ws = new WebSocket("ws://127.0.0.1:" + port);
+  ws.onopen = () => { ws.send(JSON.stringify({ event: registerEvent, uuid })); toPlugin({ cmd: "status" }); };
+  ws.onmessage = ev => {
+    const m = JSON.parse(ev.data);
+    if (m.event === "didReceiveSettings") { settings = m.payload.settings || {}; fill(); return; }
+    if (m.event === "sendToPropertyInspector" && m.payload?.type === "status") {
+      $("status").textContent = m.payload.text;
+      $("status").className = "status " + (m.payload.ok ? "ok" : "bad");
+    }
+  };
+}
+</script>
+</body>
+</html>
