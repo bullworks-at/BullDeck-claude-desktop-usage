@@ -37,4 +37,4 @@ The values come from the **Claude Code** login on this PC. Claude Code must be i
 
 ## License
 
-MIT – see [LICENSE](LICENSE). "Claude" is a trademark of Anthropic. This plugin is an independent project and is not affiliated with Anthropic.
+PolyForm Strict 1.0.0 – see [LICENSE](LICENSE), © 2026 bullworks-at. Noncommercial use is permitted; modifying and redistributing are not. "Claude" is a trademark of Anthropic. This plugin is an independent project and is not affiliated with Anthropic.

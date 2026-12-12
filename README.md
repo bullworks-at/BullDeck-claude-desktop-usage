@@ -47,4 +47,4 @@ Die Werte kommen über die Anmeldung von **Claude Code** auf diesem PC. Claude C
 
 ## Lizenz
 
-MIT – siehe [LICENSE](LICENSE). „Claude“ ist eine Marke von Anthropic. Dieses Plugin ist ein unabhängiges Projekt und steht in keiner Verbindung zu Anthropic.
+PolyForm Strict 1.0.0 – siehe [LICENSE](LICENSE), © 2026 bullworks-at. Nutzung für nicht-kommerzielle Zwecke erlaubt; Verändern und Weitergeben nicht. „Claude“ ist eine Marke von Anthropic. Dieses Plugin ist ein unabhängiges Projekt und steht in keiner Verbindung zu Anthropic.
