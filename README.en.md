@@ -31,7 +31,7 @@ The values come from the **Claude Code** login on this PC. Claude Code must be i
 
 ## Build and install
 
-- **With BullDeck:** if this repository sits next to `bulldeck` (e.g. `E:\bullworks-at\BullDeck-claude-desktop-usage`), BullDeck's `build.bat` builds it as well.
+- **With BullDeck:** if this repository sits next to `bulldeck` (e.g. `E:\bullworks-at\BullDeck-Projekte\BullDeck-claude-desktop-usage`), BullDeck's `build.bat` builds it as well.
 - **As a package:** `pack.ps1` creates `out\ClaudeDesktopUsage-<version>.streamDeckPlugin`, which can be imported in BullDeck via "Plugins verwalten …" (manage plugins).
 - **Tests:** `test.bat`
 

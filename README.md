@@ -31,7 +31,7 @@ Die Werte kommen über die Anmeldung von **Claude Code** auf diesem PC. Claude C
 
 ## Bauen und installieren
 
-- **Mit BullDeck:** Liegt dieses Repository neben `bulldeck` (z. B. `E:\bullworks-at\BullDeck-claude-desktop-usage`), baut `build.bat` von BullDeck es gleich mit.
+- **Mit BullDeck:** Liegt dieses Repository neben `bulldeck` (z. B. `E:\bullworks-at\BullDeck-Projekte\BullDeck-claude-desktop-usage`), baut `build.bat` von BullDeck es gleich mit.
 - **Als Paket:** `pack.ps1` erzeugt `out\ClaudeDesktopUsage-<Version>.streamDeckPlugin`, das sich in BullDeck über „Plugins verwalten …“ importieren lässt.
 - **Tests:** `test.bat`
 

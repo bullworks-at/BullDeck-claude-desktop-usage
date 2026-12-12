@@ -1,7 +1,7 @@
 # Claude Desktop Usage (BullDeck-Plugin)
 
 Zeigt die Claude-Nutzung (Sitzung = 5-Stunden-Fenster, Woche, Woche Sonnet/Opus) in Prozent mit Balken und die Zeit bis zur Rücksetzung.
-Kennung `com.github.bullworks-at.claudedesktopusage`. Allgemeine Regeln: siehe `..\CLAUDE.md`.
+Kennung `com.github.bullworks-at.claudedesktopusage`. Allgemeine Regeln: siehe `..\..\CLAUDE.md`.
 
 ## Datenquelle
 
