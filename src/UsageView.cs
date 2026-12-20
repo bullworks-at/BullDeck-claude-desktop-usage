@@ -32,7 +32,7 @@ public static class UsageView
 
     public static string Label(string window) => window switch
     {
-        "five_hour" => "Sitzung",
+        "five_hour" => "Jetzt",
         "seven_day" => "Woche",
         "seven_day_sonnet" => "Woche Sonnet",
         "seven_day_opus" => "Woche Opus",
@@ -45,15 +45,15 @@ public static class UsageView
     /// <summary>Balkenfarbe: blau, ab 80 % orange, ab 100 % rot.</summary>
     public static string BarColor(double utilization) => utilization >= 100 ? Red : utilization >= 80 ? Orange : Accent;
 
-    /// <summary>„↻ 42 min“, „↻ 2:14 h“, „↻ 3 T 4 h“, „↻ jetzt“.</summary>
+    /// <summary>„42 min“, „2:14 h“, „3 T 4 h“, „0 min“.</summary>
     public static string Countdown(DateTimeOffset? resetsAt, DateTimeOffset now)
     {
         if (resetsAt is not { } r) return "";
         var d = r - now;
-        if (d <= TimeSpan.FromSeconds(30)) return "↻ jetzt";
-        if (d < TimeSpan.FromHours(1)) return $"↻ {Math.Max(1, (int)Math.Ceiling(d.TotalMinutes))} min";
-        if (d < TimeSpan.FromHours(24)) return $"↻ {(int)d.TotalHours}:{d.Minutes:00} h";
-        return $"↻ {(int)d.TotalDays} T {d.Hours} h";
+        if (d <= TimeSpan.FromSeconds(30)) return "0 min";
+        if (d < TimeSpan.FromHours(1)) return $"{Math.Max(1, (int)Math.Ceiling(d.TotalMinutes))} min";
+        if (d < TimeSpan.FromHours(24)) return $"{(int)d.TotalHours}:{d.Minutes:00} h";
+        return $"{(int)d.TotalDays} T {d.Hours} h";
     }
 
     public static string Percent(double utilization) =>

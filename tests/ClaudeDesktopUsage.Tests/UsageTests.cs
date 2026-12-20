@@ -94,13 +94,13 @@ public class ViewTests
     static readonly DateTimeOffset Now = DateTimeOffset.Parse("2026-12-08T17:00:00Z");
 
     [Theory]
-    [InlineData(0, "↻ jetzt")]
-    [InlineData(20, "↻ jetzt")]
-    [InlineData(61, "↻ 2 min")]
-    [InlineData(42 * 60, "↻ 42 min")]
-    [InlineData(2 * 3600 + 14 * 60, "↻ 2:14 h")]
-    [InlineData(23 * 3600 + 59 * 60, "↻ 23:59 h")]
-    [InlineData(3 * 86400 + 4 * 3600 + 30 * 60, "↻ 3 T 4 h")]
+    [InlineData(0, "0 min")]
+    [InlineData(20, "0 min")]
+    [InlineData(61, "2 min")]
+    [InlineData(42 * 60, "42 min")]
+    [InlineData(2 * 3600 + 14 * 60, "2:14 h")]
+    [InlineData(23 * 3600 + 59 * 60, "23:59 h")]
+    [InlineData(3 * 86400 + 4 * 3600 + 30 * 60, "3 T 4 h")]
     public void Countdown_formats(int seconds, string expected) =>
         Assert.Equal(expected, UsageView.Countdown(Now.AddSeconds(seconds), Now));
 
@@ -121,10 +121,10 @@ public class ViewTests
     public void Ok_shows_percent_bar_and_countdown()
     {
         var v = UsageView.For(MonitorState.Ok, Data(), false, "", KeySettings.Parse(null), Now);
-        Assert.Equal("Sitzung", v.Caption);
+        Assert.Equal("Jetzt", v.Caption);
         Assert.Equal("42 %", v.Value);
         Assert.Equal(0.42f, v.Level!.Value, 3);
-        Assert.Equal("↻ 2:14 h", v.Bottom);
+        Assert.Equal("2:14 h", v.Bottom);
         Assert.False(v.Dim);
     }
 
@@ -135,7 +135,7 @@ public class ViewTests
         var v = UsageView.For(MonitorState.Ok, Data(), false, "", s, Now);
         Assert.Equal("Claude", v.Caption);
         Assert.Equal("17 %", v.Value);
-        Assert.Equal("↻ 3 T 4 h", v.Bottom);
+        Assert.Equal("3 T 4 h", v.Bottom);
     }
 
     [Fact]

@@ -3,17 +3,27 @@
 <head>
 <meta charset="utf-8">
 <style>
-  body { margin: 0; padding: 14px 16px; background: #2D2D2D; color: #E6E6E6; font: 13px/1.45 "Segoe UI Variable Text", "Segoe UI", sans-serif; }
+  body { margin: 0; padding: 14px 22px; background: transparent; color: #1D2025; font: 14px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
   .f { margin-bottom: 12px; }
-  label.l { display: block; margin-bottom: 4px; color: #C8C8C8; }
-  select { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid #4A4A4A; border-radius: 5px; background: #3D3D3D; color: #F0F0F0; font: inherit; }
-  .help { color: #9A9A9A; font-size: 12px; margin-top: 4px; }
-  .status { padding: 8px 10px; border: 1px solid #4A4A4A; border-radius: 5px; background: #262626; }
-  .status.ok { border-color: #2F6B45; }
-  .status.bad { border-color: #8A5A1F; color: #F2C14E; }
+  label.l { display: block; margin-bottom: 5px; color: #1D2025; font-weight: 600; font-size: 14px; }
+  select { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid #CDD1D7; border-radius: 6px; background: #fff; color: #1D2025; font: inherit; }
+  .help { color: #5C6470; font-size: 14px; margin-top: 4px; }
+  .status { padding: 8px 10px; border: 1px solid #CDD1D7; border-radius: 6px; background: #fff; }
+  .status.ok { border-color: #2E7D32; }
+  .status.bad { border-color: #8A5A1F; color: #9A5B00; }
 </style>
 </head>
 <body>
+
+<div class="f">
+  <label class="l" for="press">Beim Drücken</label>
+  <select id="press">
+    <option value="toggle">Zwischen Sitzung und Woche umschalten</option>
+    <option value="refresh">Nur neu abfragen</option>
+    <option value="open">Nutzungsseite von Claude öffnen</option>
+  </select>
+  <div class="help">Jeder Druck fragt außerdem sofort neu ab (höchstens alle 20 Sekunden). Sonst wird jede Minute abgefragt.</div>
+</div>
 
 <div class="f">
   <label class="l" for="window">Anzeigen</label>
@@ -24,16 +34,6 @@
     <option value="seven_day_opus">Woche – nur Opus</option>
   </select>
   <div class="help">Dieselben Werte wie in Claude Desktop unter Einstellungen → Nutzung. Unten auf der Taste steht die Zeit bis zur nächsten Rücksetzung.</div>
-</div>
-
-<div class="f">
-  <label class="l" for="press">Beim Drücken</label>
-  <select id="press">
-    <option value="toggle">Zwischen Sitzung und Woche umschalten</option>
-    <option value="refresh">Nur neu abfragen</option>
-    <option value="open">Nutzungsseite von Claude öffnen</option>
-  </select>
-  <div class="help">Jeder Druck fragt außerdem sofort neu ab (höchstens alle 20 Sekunden). Sonst wird jede Minute abgefragt.</div>
 </div>
 
 <div class="f">
