@@ -29,11 +29,23 @@ Die Werte kommen über die Anmeldung von **Claude Code** auf diesem PC. Claude C
 - Protokoll: `%LOCALAPPDATA%\bullworks-at\ClaudeDesktopUsage\claude-desktop-usage.log`
 - Diagnose: `ClaudeDesktopUsage.exe status` fragt einmal ab und zeigt alle Fenster mit Prozent und Restzeit.
 
-## Bauen und installieren
+## Installieren
 
-- **Mit BullDeck:** Liegt dieses Repository neben `bulldeck` (z. B. `E:\bullworks-at\BullDeck-Projekte\BullDeck-claude-desktop-usage`), baut `build.bat` von BullDeck es gleich mit.
-- **Als Paket:** `pack.ps1` erzeugt `out\ClaudeDesktopUsage-<Version>.streamDeckPlugin`, das sich in BullDeck über „Plugins verwalten …“ importieren lässt.
-- **Tests:** `test.bat`
+- **Mit dem BullDeck-Setup:** [BullDeck-Setup.exe](https://github.com/bullworks-at/bulldeck/releases/latest/download/BullDeck-Setup.exe) ausführen und „Claude Desktop Usage“ in der Plugin-Liste anhaken. Ist BullDeck schon installiert, das Setup einfach nochmal ausführen; das bringt auch die Plugins auf den neuesten Stand.
+- **Von Hand:** `ClaudeDesktopUsage-<version>.streamDeckPlugin` unter [Releases](https://github.com/bullworks-at/BullDeck-claude-desktop-usage/releases) herunterladen und ins BullDeck-Fenster ziehen. Bei installierter Stream-Deck-App genügt ein Doppelklick.
+
+Voraussetzungen: Windows 10/11, .NET 10 Runtime oder neuer (bringt das BullDeck-Setup mit), dazu Claude Code (siehe oben).
+
+## Bauen und testen
+
+```
+dotnet publish ClaudeDesktopUsage.csproj -c Release -o out/com.github.bullworks-at.claudedesktopusage.sdPlugin
+dotnet test tests/ClaudeDesktopUsage.Tests/ClaudeDesktopUsage.Tests.csproj
+```
+
+- `pack.ps1` baut und verpackt das Plugin als `.streamDeckPlugin`, `test.bat` führt die Tests aus.
+- Liegt dieses Repository neben BullDeck (`..\BullDeck-claude-desktop-usage`), baut `build.bat` von BullDeck das Plugin gleich mit.
+- `push.bat` lädt Änderungen hoch, erhöht auf Wunsch die Version und bietet danach an, ein Release zu veröffentlichen. Für jedes veröffentlichte Release laufen auf GitHub die Tests, und das Paket wird angehängt.
 
 | Datei | Aufgabe |
 |---|---|

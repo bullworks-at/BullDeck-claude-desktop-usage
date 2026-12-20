@@ -16,3 +16,4 @@ Kennung `com.github.bullworks-at.claudedesktopusage`. Allgemeine Regeln: siehe `
 - `Credentials.cs`, `Usage.cs` (Abfrage, `IUsageSource`), `UsageMonitor.cs` (jede Minute, nach Fehler 2 min, bei 429 5 min, Tastendruck sofort aber max. alle 20 s, veraltete Daten bis 30 min), `UsageView.cs` (Text, Farbe: blau / ab 80 % orange / ab 100 % rot, Restzeit „↻ 2:14 h“), `KeyImages.cs`, `ClaudeDesktopUsagePlugin.cs`.
 - Taste drücken: Sitzung ↔ Woche umschalten (Standard), neu abfragen oder Nutzungsseite öffnen.
 - Tests: `tests/ClaudeDesktopUsage.Tests` (`test.bat`). Diagnose: `ClaudeDesktopUsage.exe status`. Protokoll: `%LOCALAPPDATA%\bullworks-at\ClaudeDesktopUsage\claude-desktop-usage.log`.
+- Hochladen und Release: `push.bat` (dieselbe Datei in allen BullDeck-Repos; Beschreibung in `bulldeck\CLAUDE.md`).

@@ -29,11 +29,23 @@ The values come from the **Claude Code** login on this PC. Claude Code must be i
 - Log: `%LOCALAPPDATA%\bullworks-at\ClaudeDesktopUsage\claude-desktop-usage.log`
 - Diagnostics: `ClaudeDesktopUsage.exe status` fetches once and lists all windows with percentage and remaining time.
 
-## Build and install
+## Install
 
-- **With BullDeck:** if this repository sits next to `bulldeck` (e.g. `E:\bullworks-at\BullDeck-Projekte\BullDeck-claude-desktop-usage`), BullDeck's `build.bat` builds it as well.
-- **As a package:** `pack.ps1` creates `out\ClaudeDesktopUsage-<version>.streamDeckPlugin`, which can be imported in BullDeck via "Plugins verwalten …" (manage plugins).
-- **Tests:** `test.bat`
+- **With the BullDeck setup:** run [BullDeck-Setup.exe](https://github.com/bullworks-at/bulldeck/releases/latest/download/BullDeck-Setup.exe) and tick "Claude Desktop Usage" in the plugin list. If BullDeck is already installed, just run the setup again; it also updates the plugins.
+- **By hand:** download `ClaudeDesktopUsage-<version>.streamDeckPlugin` from the [releases](https://github.com/bullworks-at/BullDeck-claude-desktop-usage/releases) and drop it onto the BullDeck window. With the Stream Deck app installed, double-click it.
+
+Requirements: Windows 10/11, .NET 10 runtime or newer (included by the BullDeck setup), plus Claude Code (see above).
+
+## Build and test
+
+```
+dotnet publish ClaudeDesktopUsage.csproj -c Release -o out/com.github.bullworks-at.claudedesktopusage.sdPlugin
+dotnet test tests/ClaudeDesktopUsage.Tests/ClaudeDesktopUsage.Tests.csproj
+```
+
+- `pack.ps1` builds and packs the plugin as a `.streamDeckPlugin`, `test.bat` runs the tests.
+- If this repository sits next to BullDeck (`..\BullDeck-claude-desktop-usage`), BullDeck's `build.bat` builds the plugin as well.
+- `push.bat` uploads changes, optionally bumps the version and then offers to publish a release. For every published release GitHub runs the tests and attaches the package.
 
 ## License
 
