@@ -4,6 +4,8 @@
 
 A plugin in the **Stream Deck plugin format** for [BullDeck](https://github.com/bullworks-at/bulldeck). It shows on a key how much of your Claude usage limit you have used and when it resets. These are the same values as in Claude Desktop under **Settings → Usage**.
 
+**Windows only** (10/11).
+
 | What | Display |
 |---|---|
 | **Window** (top) | "Jetzt" (now: current session, 5-hour window), "Woche" (week, all models) or "Woche Sonnet" / "Woche Opus", or the key title |

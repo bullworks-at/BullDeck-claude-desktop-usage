@@ -4,6 +4,8 @@
 
 Ein Plugin im **Stream-Deck-Plugin-Format** für [BullDeck](https://github.com/bullworks-at/bulldeck). Es zeigt auf einer Taste, wie viel du von deinem Claude-Kontingent verbraucht hast, und wann es zurückgesetzt wird. Das sind dieselben Werte wie in Claude Desktop unter **Einstellungen → Nutzung**.
 
+**Läuft nur unter Windows** (10/11).
+
 | Was | Anzeige |
 |---|---|
 | **Fenster** (oben) | „Jetzt“ (aktuelle Sitzung, 5-Stunden-Fenster), „Woche“ (alle Modelle) oder „Woche Sonnet“ / „Woche Opus“, bzw. der Anzeigetext der Taste |
