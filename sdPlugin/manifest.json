@@ -1,6 +1,6 @@
 {
   "Name": "Claude Desktop Usage",
-  "Version": "1.0.2.0",
+  "Version": "1.0.4.0",
   "Author": "bullworks-at",
   "URL": "https://github.com/bullworks-at/BullDeck-claude-desktop-usage",
   "Description": "Zeigt die Nutzung von Claude (aktuelle Sitzung bzw. Woche) in Prozent und die Zeit bis zur nächsten Rücksetzung – wie in Claude Desktop unter Einstellungen → Nutzung.",
