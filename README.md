@@ -59,6 +59,10 @@ dotnet test tests/ClaudeDesktopUsage.Tests/ClaudeDesktopUsage.Tests.csproj
 | `src/ClaudeDesktopUsagePlugin.cs` | Verbindung zu BullDeck (Stream-Deck-Protokoll) |
 | `sdPlugin/` | Manifest, Einstellungsseite, Bilder |
 
+## Datenschutz
+
+Das Plugin **sammelt keine Daten**, enthält keine Statistik oder Telemetrie und schickt **nichts an mich** (den Entwickler, bullworks-at) oder an andere Web-Dienste. Die einzige Verbindung ist die Abfrage deiner Nutzung bei Anthropic (`api.anthropic.com`) mit deiner eigenen Claude-Code-Anmeldung – genau das ist der Zweck des Plugins. Die Anmeldung wird nur gelesen und nie protokolliert.
+
 ## Lizenz
 
 PolyForm Strict 1.0.0 – siehe [LICENSE](LICENSE), © 2026 bullworks-at. Nutzung für nicht-kommerzielle Zwecke erlaubt; Verändern und Weitergeben nicht. „Claude“ ist eine Marke von Anthropic. Dieses Plugin ist ein unabhängiges Projekt und steht in keiner Verbindung zu Anthropic.

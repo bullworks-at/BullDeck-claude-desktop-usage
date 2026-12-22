@@ -49,6 +49,10 @@ dotnet test tests/ClaudeDesktopUsage.Tests/ClaudeDesktopUsage.Tests.csproj
 - If this repository sits next to BullDeck (`..\BullDeck-claude-desktop-usage`), BullDeck's `build.bat` builds the plugin as well.
 - For every published release GitHub runs the tests and attaches the package.
 
+## Privacy
+
+The plugin **collects no data**, contains no statistics or telemetry and sends **nothing to me** (the developer, bullworks-at) or to other web services. Its only connection is the usage query at Anthropic (`api.anthropic.com`) with your own Claude Code login – which is the plugin's purpose. The login is only read and never logged.
+
 ## License
 
 PolyForm Strict 1.0.0 – see [LICENSE](LICENSE), © 2026 bullworks-at. Noncommercial use is permitted; modifying and redistributing are not. "Claude" is a trademark of Anthropic. This plugin is an independent project and is not affiliated with Anthropic.
